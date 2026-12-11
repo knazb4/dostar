@@ -97,6 +97,43 @@ function bfs(start) {
   return levels;
 }
 
+// ===== Шаг 4. Цепочка знакомств =====
+function route(from, to) {
+  const queue = [from];
+  const visited = new Set([from]);
+  const prev = {};
+
+  while (queue.length > 0) {
+    const person = queue.shift();
+
+    if (person === to) {
+      break;
+    }
+
+    for (const friend of GRAPH[person]) {
+      if (!visited.has(friend)) {
+        visited.add(friend);
+        prev[friend] = person;
+        queue.push(friend);
+      }
+    }
+  }
+
+  if (!visited.has(to)) {
+    return null;
+  }
+
+  const path = [];
+  let current = to;
+
+  while (current !== undefined) {
+    path.unshift(current);
+    current = prev[current];
+  }
+
+  return path;
+}
+
 // ===== Состояние =====
 const state = { from: 'Айгерим', to: 'Тимур' };
 
@@ -164,6 +201,31 @@ ACTIONS.waves = () => {
   }
 
   showResult(`Кругов знакомств: ${maxLevel + 1}`);
+};
+
+ACTIONS.route = () => {
+  const path = route(state.from, state.to);
+
+  if (path === null) {
+    showResult('Эти люди не связаны даже через знакомых');
+    showToast('Эти люди не связаны даже через знакомых');
+    pathEl.textContent = '';
+    markPeople([], 'is-path');
+    markLinks([]);
+    console.log('Сообщение: Эти люди не связаны даже через знакомых');
+    return;
+  }
+
+  pathEl.textContent = path.join(' → ');
+
+  markPeople(path, 'is-path');
+  markLinks(path);
+
+  showResult(`Цепочка: ${path.join(' → ')}`);
+
+  console.log(path.join(' → '));
+
+  addRow(['цепочка', path[0], path.length, path.join(' → ')]);
 };
 
 // ===== Рисунок: люди и дружба — готово =====
