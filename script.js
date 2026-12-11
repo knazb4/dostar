@@ -149,6 +149,28 @@ function findGroups() {
   return groups;
 }
 
+// ===== Шаг 6. Стек и очередь =====
+function walk(start, useStack) {
+  const list = [start];
+  const visited = new Set([start]);
+  const result = [];
+
+  while (list.length > 0) {
+    const person = useStack ? list.pop() : list.shift();
+
+    result.push(person);
+
+    for (const friend of GRAPH[person]) {
+      if (!visited.has(friend)) {
+        visited.add(friend);
+        list.push(friend);
+      }
+    }
+  }
+
+  return result;
+}
+
 // ===== Состояние =====
 const state = { from: 'Айгерим', to: 'Тимур' };
 
@@ -262,6 +284,34 @@ ACTIONS.groups = () => {
   });
 
   showResult(`Компаний: ${groups.length}`);
+};
+
+ACTIONS.order = () => {
+  const stackOrder = walk(state.from, true);
+  const queueOrder = walk(state.from, false);
+
+  console.log(`стек: ${stackOrder.join(' → ')}`);
+  console.log(`очередь: ${queueOrder.join(' → ')}`);
+
+  addRow([
+    'стек',
+    state.from,
+    stackOrder.length,
+    stackOrder.join(' → ')
+  ]);
+
+  addRow([
+    'очередь',
+    state.from,
+    queueOrder.length,
+    queueOrder.join(' → ')
+  ]);
+
+  markPeople(stackOrder, 'is-near');
+
+  showResult(
+    `Стек: ${stackOrder.length} человек. Очередь: ${queueOrder.length} человек.`
+  );
 };
 
 // ===== Рисунок: люди и дружба — готово =====
