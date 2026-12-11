@@ -43,6 +43,24 @@ const FRIENDS = [
   ['Ернар', 'Аружан'],
 ];
 
+// ===== Шаг 1. Построение графа дружбы =====
+function buildGraph(edges) {
+  const graph = {};
+
+  for (const person of PEOPLE) {
+    graph[person.name] = [];
+  }
+
+  for (const [a, b] of edges) {
+    graph[a].push(b);
+    graph[b].push(a);
+  }
+
+  return graph;
+}
+
+const GRAPH = buildGraph(FRIENDS);
+
 // ===== Состояние =====
 const state = { from: 'Айгерим', to: 'Тимур' };
 
@@ -67,6 +85,18 @@ const ACTION_NAMES = {
   order: 'Глубина и ширина',
 };
 const ACTIONS = {};
+
+ACTIONS.neighbors = () => {
+  const friends = GRAPH[state.from];
+
+  markPeople([state.from, ...friends], 'is-near');
+
+  showResult(`${state.from}: друзей ${friends.length}`);
+
+  console.log(`${state.from}: ${friends.join(', ')}`);
+
+  addRow(['друзья', state.from, friends.length, '1']);
+};
 
 // ===== Рисунок: люди и дружба — готово =====
 const SVG = 'http://www.w3.org/2000/svg';
