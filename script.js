@@ -76,6 +76,27 @@ function dfs(person, visited = new Set()) {
   return visited;
 }
 
+// ===== Шаг 3. Обход в ширину =====
+function bfs(start) {
+  const queue = [start];
+  const visited = new Set([start]);
+  const levels = { [start]: 0 };
+
+  while (queue.length > 0) {
+    const person = queue.shift();
+
+    for (const friend of GRAPH[person]) {
+      if (!visited.has(friend)) {
+        visited.add(friend);
+        levels[friend] = levels[person] + 1;
+        queue.push(friend);
+      }
+    }
+  }
+
+  return levels;
+}
+
 // ===== Состояние =====
 const state = { from: 'Айгерим', to: 'Тимур' };
 
@@ -124,6 +145,25 @@ ACTIONS.reach = () => {
   console.log(`в глубину: ${people.join(' → ')}`);
 
   addRow(['новость', state.from, people.length - 1, people.length]);
+};
+
+ACTIONS.waves = () => {
+  const levels = bfs(state.from);
+  const people = Object.keys(levels);
+
+  markPeople(people, 'is-near');
+  setBadges(levels);
+
+  const maxLevel = Math.max(...Object.values(levels));
+
+  for (let i = 0; i <= maxLevel; i++) {
+    const names = people.filter((name) => levels[name] === i);
+
+    console.log(`круг ${i}: ${names.join(', ')}`);
+    addRow([`круг ${i}`, names.join(', '), names.length, i]);
+  }
+
+  showResult(`Кругов знакомств: ${maxLevel + 1}`);
 };
 
 // ===== Рисунок: люди и дружба — готово =====
