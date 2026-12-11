@@ -61,6 +61,21 @@ function buildGraph(edges) {
 
 const GRAPH = buildGraph(FRIENDS);
 
+// ===== Шаг 2. Обход в глубину =====
+function dfs(person, visited = new Set()) {
+  if (visited.has(person)) {
+    return;
+  }
+
+  visited.add(person);
+
+  for (const friend of GRAPH[person]) {
+    dfs(friend, visited);
+  }
+
+  return visited;
+}
+
 // ===== Состояние =====
 const state = { from: 'Айгерим', to: 'Тимур' };
 
@@ -96,6 +111,19 @@ ACTIONS.neighbors = () => {
   console.log(`${state.from}: ${friends.join(', ')}`);
 
   addRow(['друзья', state.from, friends.length, '1']);
+};
+
+ACTIONS.reach = () => {
+  const visited = dfs(state.from);
+  const people = [...visited];
+
+  markPeople(people, 'is-seen');
+
+  showResult(`Новость узнают ${people.length - 1} человек`);
+
+  console.log(`в глубину: ${people.join(' → ')}`);
+
+  addRow(['новость', state.from, people.length - 1, people.length]);
 };
 
 // ===== Рисунок: люди и дружба — готово =====
