@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Достар — граф дружбы</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- 1. Шапка -->
+  <header class="header">
+    <img class="logo" src="images/logo.svg" alt="" width="48" height="48">
+    <div class="brand-box">
+      <h1 class="brand">Достар</h1>
+      <p class="tagline">Кто с кем дружит в колледже</p>
+    </div>
+    <p class="stats" id="stats">Людей: 0</p>
+  </header>
+
+  <main class="layout" id="app">
+    <!-- 2. Пульт: от кого, к кому и действия -->
+    <section class="panel" aria-labelledby="route-title">
+      <h2 class="panel-title" id="route-title">Знакомство</h2>
+      <label class="field">
+        От кого
+        <select id="from"></select>
+      </label>
+      <label class="field">
+        К кому
+        <select id="to"></select>
+      </label>
+      <p class="card" id="card">—</p>
+
+      <h2 class="panel-title">Обход графа</h2>
+      <div class="actions">
+        <button class="btn" data-action="neighbors">Друзья</button>
+        <button class="btn" data-action="reach">
+          Кто узнает новость</button>
+        <button class="btn" data-action="waves">Круги знакомств</button>
+        <button class="btn" data-action="route">Цепочка знакомств</button>
+        <button class="btn-light" data-action="groups">
+          Компании</button>
+        <button class="btn-light" data-action="order">
+          Глубина и ширина</button>
+      </div>
+
+    </section>
+
+    <!-- 3. Рисунок и результаты -->
+    <section class="board" aria-labelledby="map-title">
+      <p class="result" id="result">Выберите людей и действие</p>
+      <p class="path" id="path"></p>
+
+      <h2 class="section-title" id="map-title">Кто с кем дружит</h2>
+      <div class="map" id="map"></div>
+
+      <h2 class="section-title">Журнал</h2>
+      <div class="table-box">
+        <table class="log">
+          <thead>
+            <tr><th>Что</th><th>От кого</th><th>Ответ</th><th>Людей</th></tr>
+          </thead>
+          <tbody id="log"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- 4. Подвал -->
+  <footer class="footer">
+    <p class="copy">Достар · домашнее задание · графы</p>
+  </footer>
+
+  <!-- 5. Сообщение -->
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+</body>
+</html>

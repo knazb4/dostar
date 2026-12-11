@@ -1,0 +1,369 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Rubik:wght@600;700&display=swap");
+
+/* Достар — стили страницы. Готовы целиком: на уроке меняем script.js.
+   Разделы идут в порядке зон страницы: 1 шапка, 2 пульт, 3 рисунок,
+   4 подвал, 5 сообщение. */
+
+/* ===== 0. Переменные: цвета, скругления, тень ===== */
+:root {
+  --color-bg: #f7f3f8;
+  --color-surface: #ffffff;
+  --color-text: #2a1f2d;
+  --color-muted: #6c5b70;
+  --color-border: #e7dbe8;
+  --color-dark: #3b1f45;
+  --color-accent: #9b3d8a;
+  --color-accent-soft: #f6e4f1;
+  --color-gold: #e09a2c;
+  --color-gold-soft: #fcefd8;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(59, 31, 69, 0.06),
+    0 6px 18px rgba(59, 31, 69, 0.08);
+}
+
+/* ===== Основа ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Rubik", Arial, sans-serif;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ===== 1. Шапка ===== */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 40px 24px;
+  color: #ffffff;
+  background-color: var(--color-dark);
+  background-image: linear-gradient(90deg, rgba(59, 31, 69, 0.94),
+      rgba(59, 31, 69, 0.4)),
+    url("images/hero.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.logo {
+  flex-shrink: 0;
+}
+
+.brand-box {
+  flex: 1;
+  min-width: 200px;
+}
+
+.brand {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.tagline {
+  margin: 4px 0 0;
+  color: #f1e2ee;
+}
+
+.stats {
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background-color: rgba(10, 16, 32, 0.8);
+  font-weight: 600;
+}
+
+/* ===== Сетка: пульт слева, табло справа ===== */
+.layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+@media (max-width: 820px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ===== 2. Пульт: откуда, куда, действия ===== */
+.panel {
+  padding: 20px;
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+.panel-title,
+.section-title {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.field select,
+.search input {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 400;
+}
+
+.card {
+  margin: 12px 0 24px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background-color: var(--color-accent-soft);
+  font-weight: 600;
+}
+
+.actions {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 24px;
+}
+
+.search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+/* ===== Кнопки ===== */
+.btn {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 10px;
+  color: #ffffff;
+  background-color: var(--color-accent);
+  font-weight: 600;
+}
+
+.btn:hover {
+  background-color: #7e2f70;
+}
+
+.btn-light {
+  padding: 10px 16px;
+  border: 1px solid var(--color-accent);
+  border-radius: 10px;
+  color: var(--color-accent);
+  background-color: var(--color-surface);
+  font-weight: 600;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+/* ===== 3. Рисунок и результаты ===== */
+.board {
+  min-width: 0;
+}
+
+.result {
+  min-height: 3em;
+  margin: 0 0 8px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  color: #ffffff;
+  background-color: var(--color-dark);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.path {
+  min-height: 1.5em;
+  margin: 0 0 20px;
+  color: var(--color-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Рисунок SVG: люди кружками, дружба линиями */
+.map {
+  margin: 0 0 20px;
+  padding: 8px;
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+.map-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.link {
+  stroke: var(--color-border);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.link.is-path {
+  stroke: var(--color-gold);
+  stroke-width: 6;
+}
+
+.person {
+  cursor: pointer;
+}
+
+.person circle {
+  fill: var(--color-surface);
+  stroke: var(--color-muted);
+  stroke-width: 2;
+}
+
+.person .label {
+  font-size: 11px;
+  fill: var(--color-text);
+  text-anchor: middle;
+}
+
+.person .badge {
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--color-accent);
+}
+
+.person.is-near circle,
+.person.is-seen circle {
+  fill: var(--color-accent-soft);
+  stroke: var(--color-accent);
+  stroke-width: 3;
+}
+
+.person.is-other circle {
+  fill: #f8e4e1;
+  stroke: #b4534b;
+  stroke-width: 3;
+}
+
+.person.is-path circle {
+  fill: var(--color-gold-soft);
+  stroke: var(--color-gold);
+  stroke-width: 3;
+}
+
+.person.is-to circle {
+  stroke: var(--color-gold);
+  stroke-width: 4;
+}
+
+.person.is-from circle {
+  fill: var(--color-dark);
+  stroke: var(--color-dark);
+}
+
+.person.is-from .label {
+  font-weight: 700;
+}
+
+.empty {
+  margin: 0;
+  color: var(--color-muted);
+  font-style: italic;
+}
+
+/* ===== Журнал: таблица ===== */
+.table-box {
+  overflow-x: auto;
+  margin: 0 0 20px;
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+.log {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.log th,
+.log td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+}
+
+.log th {
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+/* ===== 4. Подвал ===== */
+.footer {
+  padding: 24px;
+  color: #f1e2ee;
+  background-color: var(--color-dark);
+}
+
+.copy {
+  max-width: 1100px;
+  margin: 0 auto;
+  font-size: 0.9rem;
+}
+
+/* ===== 5. Сообщение внизу экрана ===== */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  margin: 0;
+  padding: 12px 20px;
+  border-radius: 10px;
+  color: #ffffff;
+  background-color: var(--color-dark);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    transition: none;
+  }
+}
