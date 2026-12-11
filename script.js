@@ -134,6 +134,21 @@ function route(from, to) {
   return path;
 }
 
+// ===== Шаг 5. Поиск компаний =====
+function findGroups() {
+  const visited = new Set();
+  const groups = [];
+
+  for (const person of PEOPLE) {
+    if (!visited.has(person.name)) {
+      const group = dfs(person.name, visited);
+      groups.push([...group]);
+    }
+  }
+
+  return groups;
+}
+
 // ===== Состояние =====
 const state = { from: 'Айгерим', to: 'Тимур' };
 
@@ -226,6 +241,27 @@ ACTIONS.route = () => {
   console.log(path.join(' → '));
 
   addRow(['цепочка', path[0], path.length, path.join(' → ')]);
+};
+
+ACTIONS.groups = () => {
+  const groups = findGroups();
+
+  clearMap();
+
+  groups.forEach((group, index) => {
+    console.log(`компания ${index + 1}: ${group.join(', ')}`);
+
+    addRow([
+      `компания ${index + 1}`,
+      group.join(', '),
+      group.length,
+      index + 1
+    ]);
+
+    markPeople(group, 'is-near');
+  });
+
+  showResult(`Компаний: ${groups.length}`);
 };
 
 // ===== Рисунок: люди и дружба — готово =====
